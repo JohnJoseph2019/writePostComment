@@ -1,10 +1,8 @@
 import {useState, useEffect} from 'react';
 import './PostList.css';
 import Post from './post';
-import NewPost from './NewPost';
-import Modal from './Modal';
 
-export default function PostList({isPosting, onStopPosting}) {
+export default function PostList() {
     const [posts, setPosts] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     useEffect(() => {
@@ -30,14 +28,6 @@ export default function PostList({isPosting, onStopPosting}) {
     }
     return (
         <>
-            {isPosting && (
-                <Modal closeAndOpenModal={onStopPosting}>
-                    <NewPost
-                        onStopPosting={onStopPosting}
-                        onAddPost={addPostHandler}
-                    />
-                </Modal>
-            )}
             {!isLoading && posts.length > 0 && (
                 <ul className='posts'>
                     {posts.map((post, index) => (
