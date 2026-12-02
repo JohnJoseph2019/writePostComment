@@ -1,16 +1,38 @@
 import {useState} from 'react';
 import './NewPost.css';
 
-export default function NewPost({changeBodyHandler, changeAuthorHandler}) {
+export default function NewPost({onStopPosting, onAddPost}) {
+    const [body, setBody] = useState('');
+    const [author, setAuthor] = useState('');
+
+    function onChangeBodyHandler(event) {
+        // Handle body change here
+        setBody(event.target.value);
+        console.log(body);
+    }
+    function onChangeAuthorHandler(event) {
+        // Handle author change here
+        setAuthor(event.target.value);
+        console.log(author);
+    }
+    function onSubmitHandler(event) {
+        event.preventDefault();
+        // Handle form submission here
+        const postData = {body: body, author: author};
+        console.log(postData);
+        onAddPost(postData);
+        onStopPosting();
+    }
+
     return (
-        <form className='form'>
+        <form className='form' onSubmit={onSubmitHandler}>
             <p>
                 <label htmlFor='body'>Text</label>
                 <textarea
                     id='body'
                     required
                     rows={3}
-                    onChange={changeBodyHandler}
+                    onChange={onChangeBodyHandler}
                 />
             </p>
             <p>
@@ -19,11 +41,13 @@ export default function NewPost({changeBodyHandler, changeAuthorHandler}) {
                     type='text'
                     id='name'
                     required
-                    onChange={changeAuthorHandler}
+                    onChange={onChangeAuthorHandler}
                 />
             </p>
             <div className='actions'>
-                <button type='button'>Cancel</button>
+                <button type='button' onClick={onStopPosting}>
+                    Cancel
+                </button>
                 <button type='submit'>Post</button>
             </div>
         </form>

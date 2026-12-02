@@ -5,35 +5,44 @@ import NewPost from './NewPost';
 import Modal from './Modal';
 
 export default function PostList({isPosting, onStopPosting}) {
-    const [body, setBody] = useState('');
-    const [author, setAuthor] = useState('');
-
-    function changeBodyHandler(event) {
-        // Handle body change here
-        setBody(event.target.value);
-        console.log(body);
-    }
-    function changeAuthorHandler(event) {
-        // Handle author change here
-        setAuthor(event.target.value);
-        console.log(author);
+    const [posts, setPosts] = useState([]);
+    function addPostHandler(postData) {
+        setPosts((existingPosts) => [postData, ...existingPosts]);
+        //setPosts([postData, ..posts]);
     }
     return (
         <>
             {isPosting && (
                 <Modal closeAndOpenModal={onStopPosting}>
                     <NewPost
-                        changeBodyHandler={changeBodyHandler}
-                        changeAuthorHandler={changeAuthorHandler}
+                        onStopPosting={onStopPosting}
+                        onAddPost={addPostHandler}
                     />
                 </Modal>
             )}
+            {posts.length > 0 && (
+                <ul className='posts'>
+                    {posts.map((post, index) => (
+                        <Post
+                            key={index}
+                            author={post.author}
+                            body={post.body}
+                        />
+                    ))}
+                </ul>
+            )}
+            {posts.length === 0 && (
+                <div
+                    style={{
+                        textAlign: 'center',
+                        color: 'white',
+                        marginTop: '20px',
+                    }}>
+                    <h2>Ther are no posts yet.</h2>
 
-            <ul className='posts'>
-                <Post author='Juan Delgado' body='React is awesome!' />
-                <Post author='Michael Delgado' body='React is crazy!' />
-                <Post author={author} body={body} />
-            </ul>
+                    <p>Be the first to post something!</p>
+                </div>
+            )}
         </>
     );
 }
