@@ -4,19 +4,9 @@ import Post from './post';
 import NewPost from './NewPost';
 import Modal from './Modal';
 
-export default function PostList() {
-    const [modalInfo, setModalInfo] = useState(true);
+export default function PostList({isPosting, onStopPosting}) {
     const [body, setBody] = useState('');
     const [author, setAuthor] = useState('');
-
-    function closeAndOpenModal() {
-        console.log('the modalInfo is:', modalInfo);
-        if (modalInfo) {
-            setModalInfo(false);
-        } else {
-            setModalInfo(true);
-        }
-    }
 
     function changeBodyHandler(event) {
         // Handle body change here
@@ -30,15 +20,13 @@ export default function PostList() {
     }
     return (
         <>
-            {modalInfo ? (
-                <Modal closeAndOpenModal={closeAndOpenModal}>
+            {isPosting && (
+                <Modal closeAndOpenModal={onStopPosting}>
                     <NewPost
                         changeBodyHandler={changeBodyHandler}
                         changeAuthorHandler={changeAuthorHandler}
                     />
                 </Modal>
-            ) : (
-                <button onClick={closeAndOpenModal}>Open Modal</button>
             )}
 
             <ul className='posts'>
