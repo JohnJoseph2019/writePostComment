@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import './PostList.css';
 import Post from './post';
 import NewPost from './NewPost';
@@ -6,9 +6,27 @@ import Modal from './Modal';
 
 export default function PostList({isPosting, onStopPosting}) {
     const [posts, setPosts] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
+    useEffect(() => {
+        async function fetchPosts() {
+            setIsLoading(true);
+            const response = await fetch('http://localhost:8080/posts');
+            const data = await response.json();
+            setPosts(data.posts);
+            setIsLoading(false);
+        }
+        fetchPosts();
+    }, []);
+
     function addPostHandler(postData) {
+        fetch('http://localhost:8080/posts', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(postData),
+        });
         setPosts((existingPosts) => [postData, ...existingPosts]);
-        //setPosts([postData, ..posts]);
     }
     return (
         <>
@@ -20,7 +38,7 @@ export default function PostList({isPosting, onStopPosting}) {
                     />
                 </Modal>
             )}
-            {posts.length > 0 && (
+            {!isLoading && posts.length > 0 && (
                 <ul className='posts'>
                     {posts.map((post, index) => (
                         <Post
@@ -31,7 +49,7 @@ export default function PostList({isPosting, onStopPosting}) {
                     ))}
                 </ul>
             )}
-            {posts.length === 0 && (
+            {!isLoading && posts.length === 0 && (
                 <div
                     style={{
                         textAlign: 'center',
@@ -41,6 +59,16 @@ export default function PostList({isPosting, onStopPosting}) {
                     <h2>Ther are no posts yet.</h2>
 
                     <p>Be the first to post something!</p>
+                </div>
+            )}
+            {isLoading && (
+                <div
+                    style={{
+                        textAlign: 'center',
+                        color: 'white',
+                        marginTop: '20px',
+                    }}>
+                    <h2>Loading posts...</h2>
                 </div>
             )}
         </>
