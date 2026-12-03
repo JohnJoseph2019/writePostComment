@@ -11,7 +11,8 @@ export default function PostList() {
                 <ul className='posts'>
                     {posts.map((post, index) => (
                         <Post
-                            key={index}
+                            key={post.id}
+                            id={post.id}
                             author={post.author}
                             body={post.body}
                         />

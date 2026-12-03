@@ -1,9 +1,12 @@
+import {Link} from 'react-router-dom';
 import './Post.css';
-export default function Post(props) {
+export default function Post({id, author, body}) {
     return (
-        <div className='post'>
-            <p className='author'>{props.author}</p>
-            <p className='text'>{props.body}</p>
-        </div>
+        <li className='post'>
+            <Link to={`/${id}`}>
+                <p className='author'>{author}</p>
+                <p className='text'>{body}</p>
+            </Link>
+        </li>
     );
 }
