@@ -1,20 +1,9 @@
-import {useState, useEffect} from 'react';
+import {useLoaderData} from 'react-router-dom';
 import './PostList.css';
 import Post from './post';
 
 export default function PostList() {
-    const [posts, setPosts] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
-    useEffect(() => {
-        async function fetchPosts() {
-            setIsLoading(true);
-            const response = await fetch('http://localhost:8080/posts');
-            const data = await response.json();
-            setPosts(data.posts);
-            setIsLoading(false);
-        }
-        fetchPosts();
-    }, []);
+    const posts = useLoaderData();
 
     function addPostHandler(postData) {
         fetch('http://localhost:8080/posts', {
@@ -28,7 +17,7 @@ export default function PostList() {
     }
     return (
         <>
-            {!isLoading && posts.length > 0 && (
+            {posts.length > 0 && (
                 <ul className='posts'>
                     {posts.map((post, index) => (
                         <Post
@@ -39,26 +28,16 @@ export default function PostList() {
                     ))}
                 </ul>
             )}
-            {!isLoading && posts.length === 0 && (
+            {posts.length === 0 && (
                 <div
                     style={{
                         textAlign: 'center',
                         color: 'white',
                         marginTop: '20px',
                     }}>
-                    <h2>Ther are no posts yet.</h2>
+                    <h2>There are no posts yet.</h2>
 
                     <p>Be the first to post something!</p>
-                </div>
-            )}
-            {isLoading && (
-                <div
-                    style={{
-                        textAlign: 'center',
-                        color: 'white',
-                        marginTop: '20px',
-                    }}>
-                    <h2>Loading posts...</h2>
                 </div>
             )}
         </>

@@ -1,8 +1,9 @@
 import {useState} from 'react';
+import {Link} from 'react-router-dom';
 import './NewPost.css';
 import Modal from '../components/Modal';
 
-export default function NewPost({onStopPosting, onAddPost}) {
+export default function NewPost({onAddPost}) {
     const [body, setBody] = useState('');
     const [author, setAuthor] = useState('');
 
@@ -47,9 +48,9 @@ export default function NewPost({onStopPosting, onAddPost}) {
                     />
                 </p>
                 <div className='actions'>
-                    <button type='button' onClick={onStopPosting}>
+                    <Link to='/' type='button'>
                         Cancel
-                    </button>
+                    </Link>
                     <button type='submit'>Post</button>
                 </div>
             </form>
