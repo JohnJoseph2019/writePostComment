@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {RouterProvider, createBrowserRouter} from 'react-router-dom';
 import './index.css';
 import Posts, {loader as postsLoader} from './Routes/Posts.jsx';
-import NewPost from './Routes/NewPost.jsx';
+import NewPost, {postAction} from './Routes/NewPost.jsx';
 import RootLayout from './Routes/RootLayout.jsx';
 const router = createBrowserRouter([
     {
@@ -18,6 +18,7 @@ const router = createBrowserRouter([
                     {
                         path: '/create-post',
                         element: <NewPost />,
+                        action: postAction,
                     },
                 ],
             },

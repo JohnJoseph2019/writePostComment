@@ -1,51 +1,18 @@
-import {useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link, Form, redirect} from 'react-router-dom';
 import './NewPost.css';
 import Modal from '../components/Modal';
 
-export default function NewPost({onAddPost}) {
-    const [body, setBody] = useState('');
-    const [author, setAuthor] = useState('');
-
-    function onChangeBodyHandler(event) {
-        // Handle body change here
-        setBody(event.target.value);
-        console.log(body);
-    }
-    function onChangeAuthorHandler(event) {
-        // Handle author change here
-        setAuthor(event.target.value);
-        console.log(author);
-    }
-    function onSubmitHandler(event) {
-        event.preventDefault();
-        // Handle form submission here
-        const postData = {body: body, author: author};
-        console.log(postData);
-        onAddPost(postData);
-        onStopPosting();
-    }
-
+export default function NewPost() {
     return (
         <Modal>
-            <form className='form' onSubmit={onSubmitHandler}>
+            <Form method='post' className='form'>
                 <p>
                     <label htmlFor='body'>Text</label>
-                    <textarea
-                        id='body'
-                        required
-                        rows={3}
-                        onChange={onChangeBodyHandler}
-                    />
+                    <textarea id='body' required rows={3} name='body' />
                 </p>
                 <p>
                     <label htmlFor='name'>Your name</label>
-                    <input
-                        type='text'
-                        id='name'
-                        required
-                        onChange={onChangeAuthorHandler}
-                    />
+                    <input type='text' id='name' required name='author' />
                 </p>
                 <div className='actions'>
                     <Link to='/' type='button'>
@@ -53,7 +20,24 @@ export default function NewPost({onAddPost}) {
                     </Link>
                     <button type='submit'>Post</button>
                 </div>
-            </form>
+            </Form>
         </Modal>
     );
+}
+
+export async function postAction({request}) {
+    const formdata = await request.formData();
+    const postData = {
+        body: formdata.get('body'),
+        author: formdata.get('author'),
+    };
+    await fetch('http://localhost:8080/posts', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(postData),
+    });
+
+    return redirect('/');
 }

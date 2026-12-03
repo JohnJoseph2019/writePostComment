@@ -5,16 +5,6 @@ import Post from './post';
 export default function PostList() {
     const posts = useLoaderData();
 
-    function addPostHandler(postData) {
-        fetch('http://localhost:8080/posts', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(postData),
-        });
-        setPosts((existingPosts) => [postData, ...existingPosts]);
-    }
     return (
         <>
             {posts.length > 0 && (

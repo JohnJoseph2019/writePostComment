@@ -1,7 +1,7 @@
 import {Outlet} from 'react-router-dom';
 import PostList from '../components/PostList';
 
-function Posts() {
+export default function Posts() {
     return (
         <>
             <Outlet />
@@ -11,8 +11,6 @@ function Posts() {
         </>
     );
 }
-
-export default Posts;
 
 export async function loader() {
     // Implement the loader logic here
