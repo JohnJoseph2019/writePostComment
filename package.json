@@ -1,25 +1,26 @@
 {
-  "name": "twitterlike",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.7"
-  },
-  "devDependencies": {
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.94.0",
-    "vite": "^8.4.0"
-  }
+    "name": "writepostcomment",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "backend": "npm start --prefix backEnd",
+        "frontend": "npm start --prefix frontEnd",
+        "start": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,green\" \"npm run backend\" \"npm run frontend\""
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/JohnJoseph2019/writePostComment.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "bugs": {
+        "url": "https://github.com/JohnJoseph2019/writePostComment/issues"
+    },
+    "homepage": "https://github.com/JohnJoseph2019/writePostComment#readme",
+    "devDependencies": {
+        "concurrently": "^10.1.0"
+    }
 }
